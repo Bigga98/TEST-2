@@ -26,6 +26,10 @@
     margin-bottom: 24px;
 }
 
+.text-olive {
+    color: #C45C4B;
+}
+
 .innsikt-hero__subtitle {
     font-size: 20px;
     color: var(--color-text-secondary);

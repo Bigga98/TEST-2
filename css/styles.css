@@ -34,9 +34,15 @@
 
 /* Base accent colors (fallback) */
 :root {
-    --color-accent: #E07A5F;
-    --color-accent-hover: #C86A4F;
-    --color-accent-light: rgba(224, 122, 95, 0.1);
+    --color-accent: #363b42;
+    --color-accent-hover: #40464e;
+    --color-accent-light: rgba(54, 59, 66, 0.1);
+}
+
+/* Mockup accent colors - keep orange for visual mockups only */
+:root {
+    --color-mockup-accent: #E07A5F;
+    --color-mockup-accent-light: rgba(224, 122, 95, 0.2);
 }
 
 /* Color animation for text elements - single color */
@@ -150,6 +156,38 @@ button {
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 
+/* Header over dark section (homepage tjenester) */
+.header.header--over-dark {
+    background: #1d2327;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.header.header--over-dark .logo__text {
+    color: #FFFFFF;
+}
+
+.header.header--over-dark .nav a {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.header.header--over-dark .nav a:hover,
+.header.header--over-dark .nav a.active {
+    color: #FFFFFF;
+}
+
+.header.header--over-dark .header-cta {
+    background: #FFFFFF;
+    color: #1d2327;
+}
+
+.header.header--over-dark .header-cta:hover {
+    background: #F1F5F9;
+}
+
+.header.header--over-dark .menu-toggle__bar {
+    background: #FFFFFF;
+}
+
 /* Logo */
 .logo {
     display: flex;
@@ -213,7 +251,7 @@ button {
 /* Header CTA */
 .header-cta {
     padding: 12px 24px;
-    background: #363b42;
+    background: #1E293B;
     border-radius: 8px;
     font-family: var(--font-body);
     font-size: 15px;
@@ -223,7 +261,7 @@ button {
 }
 
 .header-cta:hover {
-    background: #40464e;
+    background: #334155;
     transform: translateY(-1px);
 }
 
@@ -328,7 +366,7 @@ button {
     align-items: center;
     padding: 95px 48px 65px;
     overflow: hidden;
-    background: #fafafa;
+    background: #FAFAF8;
 }
 
 .hero__gradient-orb {
@@ -497,7 +535,7 @@ button {
 .cta-primary:hover {
     background: var(--color-accent-hover);
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(224, 122, 95, 0.3);
+    box-shadow: 0 4px 12px rgba(54, 59, 66, 0.3);
 }
 
 .cta-secondary {
@@ -582,7 +620,7 @@ button {
     gap: 8px;
     width: 100%;
     max-width: 520px;
-    background: #363b42;
+    background: #1E293B;
     color: #FFFFFF;
     border: none;
     border-radius: 8px;
@@ -595,9 +633,9 @@ button {
 }
 
 .hero-submit:hover {
-    background: #40464e;
+    background: #334155;
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(54, 59, 66, 0.3);
+    box-shadow: 0 4px 12px rgba(30, 41, 59, 0.3);
 }
 
 .hero-submit svg {
@@ -691,7 +729,7 @@ button {
 .hero-trust-badges .trust-badge svg {
     width: 18px;
     height: 18px;
-    color: #1E3A5F;
+    color: #C45C4B;
     stroke-width: 2.5px;
 }
 
@@ -1131,7 +1169,7 @@ button {
     width: 16px;
     height: 16px;
     background: #FFFFFF;
-    border: 3px solid #E07A5F;
+    border: 3px solid #363b42;
     border-radius: 50%;
     z-index: 2;
     top: 60px; /* Juster til å møte kurven */
@@ -1222,21 +1260,15 @@ button {
 .step-icon {
     width: 40px;
     height: 40px;
-    color: #E07A5F;
+    color: #363b42;
     flex-shrink: 0;
-    /* Cascade animation */
-    animation: colorShift 60s ease-in-out infinite;
-    animation-delay: 0s;
 }
 
 .step-number {
     font-family: var(--font-heading);
     font-size: 32px;
     font-weight: 700;
-    color: rgba(224, 122, 95, 0.25);
-    /* Cascade animation - muted */
-    animation: colorShiftMuted 60s ease-in-out infinite;
-    animation-delay: 0s;
+    color: rgba(54, 59, 66, 0.25);
 }
 
 .step-title {
@@ -1884,15 +1916,13 @@ button {
    ============================================ */
 
 .garanti-boks {
-    background: linear-gradient(135deg, rgba(224, 122, 95, 0.03) 0%, rgba(224, 122, 95, 0.08) 100%);
-    border: 1px solid rgba(224, 122, 95, 0.2);
+    background: linear-gradient(135deg, rgba(54, 59, 66, 0.03) 0%, rgba(54, 59, 66, 0.08) 100%);
+    border: 1px solid rgba(54, 59, 66, 0.2);
     border-radius: 16px;
     padding: 64px;
     max-width: 900px;
     margin: 0 auto;
     text-align: center;
-    animation: gradientColorShift 60s ease-in-out infinite, borderColorShift 60s ease-in-out infinite;
-    animation-delay: 0s, 0s;
 }
 
 .garanti-icon {
@@ -2920,8 +2950,7 @@ button {
 .form-select:focus {
     outline: none;
     border-color: var(--color-accent);
-    box-shadow: 0 0 0 3px rgba(224, 90, 58, 0.1);
-    animation: solidBorderColorShift 60s ease-in-out infinite;
+    box-shadow: 0 0 0 3px rgba(54, 59, 66, 0.1);
 }
 
 .form-input::placeholder {
@@ -2962,7 +2991,7 @@ button {
 .new-site-submit:hover {
     background: var(--color-accent-hover);
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(224, 122, 95, 0.3);
+    box-shadow: 0 4px 12px rgba(54, 59, 66, 0.3);
 }
 
 .new-site-submit svg {
@@ -3085,7 +3114,7 @@ button {
 .popup-close:hover {
     background: var(--color-accent-hover);
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(224, 122, 95, 0.3);
+    box-shadow: 0 4px 12px rgba(54, 59, 66, 0.3);
 }
 
 /* Two-Column Popup Layout */
@@ -3096,6 +3125,16 @@ button {
     max-height: 90vh;
     overflow-y: auto;
     overflow-x: hidden;
+}
+
+.popup-main-heading {
+    font-family: var(--font-heading);
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--color-text-primary);
+    text-align: left;
+    margin-bottom: 24px;
+    margin-left: 270px;
 }
 
 .popup-grid {
@@ -3168,8 +3207,7 @@ button {
     gap: 16px;
     position: relative;
     padding-left: 20px;
-    border-left: 2px solid rgba(224, 90, 58, 0.2);
-    animation: borderColorShift 60s ease-in-out infinite;
+    border-left: 2px solid rgba(54, 59, 66, 0.2);
     width: 100%;
     max-width: 480px;
 }
@@ -3347,8 +3385,7 @@ button {
 }
 
 .mockup-mini-site__bar--accent {
-    background: var(--color-accent);
-    animation: bgColorShift 60s ease-in-out infinite;
+    background: var(--color-mockup-accent);
 }
 
 .mockup-mini-site__block {
@@ -3359,8 +3396,8 @@ button {
 }
 
 .mockup-mini-site__block--accent {
-    background: rgba(224, 122, 95, 0.2);
-    border: 1px solid rgba(224, 122, 95, 0.3);
+    background: var(--color-mockup-accent-light);
+    border: 1px solid rgba(224, 122, 95, 0.3); /* Mockup only */
 }
 
 .mockup-mini-site__block--small {
@@ -3456,7 +3493,7 @@ button {
 }
 
 .mockup-browser__confetti span:nth-child(1) {
-    background: var(--color-accent);
+    background: var(--color-mockup-accent);
     left: 20%;
     animation-delay: 0s;
 }
@@ -3790,6 +3827,17 @@ button {
 
 .knowledge-section {
     padding: 60px 0 100px;
+}
+
+/* Knowledge Section Home */
+.knowledge-section-home {
+    padding: 100px 0;
+    background: #F9FAFB;
+}
+
+.knowledge-section-home .section-header {
+    text-align: center;
+    margin-bottom: 48px;
 }
 
 .knowledge-grid {
@@ -4869,6 +4917,202 @@ button {
     }
 }
 
+/* ============================================
+   PROCESS - Fire steg til en nettside som leverer
+   ============================================ */
+
+.process {
+    background: #F9FAFB;
+    padding: 80px 24px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Bølge-bakgrunn */
+.process-waves-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.process-waves-svg {
+    width: 100%;
+    height: 100%;
+}
+
+.process-wave--1 {
+    stroke: rgba(196, 92, 75, 0.15);
+    stroke-width: 1.5;
+}
+
+.process-wave--2 {
+    stroke: rgba(196, 92, 75, 0.10);
+    stroke-width: 1;
+}
+
+.process__container {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.process__headline {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: #1A1A1A;
+    margin-bottom: 12px;
+}
+
+.process__subheadline {
+    font-size: 17px;
+    color: #666;
+    margin-bottom: 48px;
+}
+
+/* Boksen */
+.process__box {
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 16px;
+    padding: 48px;
+    text-align: left;
+    margin-bottom: 48px;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(4px);
+}
+
+/* Hvert steg */
+.process__step {
+    display: flex;
+    align-items: flex-start;
+    gap: 48px;
+    margin-bottom: 36px;
+}
+
+.process__step:last-child {
+    margin-bottom: 0;
+}
+
+/* Venstre side: nummer + tittel */
+.process__left {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    min-width: 200px;
+    flex-shrink: 0;
+}
+
+.process__number {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: rgba(0, 0, 0, 0.3);
+}
+
+.process__result-arrow {
+    font-size: 20px;
+    color: #1E293B;
+}
+
+.process__title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: #1A1A1A;
+    line-height: 1.4;
+}
+
+/* Høyre side: beskrivelse */
+.process__description {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #555;
+    flex: 1;
+    margin: 0;
+}
+
+/* Skillelinje før resultat */
+.process__divider {
+    border: none;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    margin: 36px 0;
+}
+
+/* CTA */
+.process__cta {
+    display: inline-block;
+    background: #1E293B;
+    color: #FFFFFF;
+    padding: 16px 32px;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.process__cta:hover {
+    background: #334155;
+    transform: translateY(-2px);
+}
+
+/* Mikrotekst */
+.process__microcopy {
+    font-size: 13px;
+    color: #888;
+    margin-top: 12px;
+}
+
+/* Process Responsive - Tablet */
+@media (max-width: 1024px) {
+    .process__headline {
+        font-size: 32px;
+    }
+
+    .process__step {
+        gap: 32px;
+    }
+
+    .process__left {
+        min-width: 160px;
+    }
+}
+
+/* Process Responsive - Mobile */
+@media (max-width: 768px) {
+    .process {
+        padding: 60px 20px;
+    }
+
+    .process__step {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .process__left {
+        min-width: auto;
+    }
+
+    .process__box {
+        padding: 32px 24px;
+    }
+
+    .process__headline {
+        font-size: 28px;
+    }
+
+    .process__cta {
+        width: 100%;
+        text-align: center;
+    }
+}
+
 /* 4. About Team New */
 .about-team-new {
     padding: 100px 24px;
@@ -5438,7 +5682,7 @@ button {
     align-items: center;
     gap: 10px;
     padding: 18px 36px;
-    background: #1E3A5F;
+    background: #1E293B;
     color: #FFFFFF;
     font-family: var(--font-body);
     font-size: 18px;
@@ -5452,7 +5696,7 @@ button {
 
 .hero-cta-button:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(30, 58, 95, 0.3);
+    box-shadow: 0 8px 24px rgba(30, 41, 59, 0.3);
 }
 
 .hero-cta-button svg {
@@ -5582,8 +5826,8 @@ button {
 .contact-popup__form input:focus,
 .contact-popup__form textarea:focus {
     outline: none;
-    border-color: #1E3A5F;
-    box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.1);
+    border-color: #10B981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
 }
 
 .contact-popup__form input::placeholder,
@@ -5604,7 +5848,7 @@ button {
     width: 100%;
     padding: 14px 24px;
     margin-top: 4px;
-    background: #1E3A5F;
+    background: #10B981;
     color: #FFFFFF;
     font-family: var(--font-body);
     font-size: 16px;
@@ -5617,7 +5861,7 @@ button {
 
 .contact-popup__submit:hover {
     transform: translateY(-2px);
-    box-shadow: 0 4px 16px rgba(30, 58, 95, 0.3);
+    box-shadow: 0 4px 16px rgba(16, 185, 129, 0.3);
 }
 
 /* Meeting section (right column) */
@@ -5637,7 +5881,7 @@ button {
     justify-content: center;
     margin: 0 auto 20px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-    color: #1E3A5F;
+    color: #10B981;
 }
 
 .contact-popup__meeting h3 {
@@ -5660,18 +5904,18 @@ button {
     justify-content: center;
     padding: 12px 24px;
     background: transparent;
-    color: #1E3A5F;
+    color: #10B981;
     font-family: var(--font-body);
     font-size: 15px;
     font-weight: 600;
-    border: 2px solid #1E3A5F;
+    border: 2px solid #10B981;
     border-radius: 8px;
     text-decoration: none;
     transition: all 0.2s ease;
 }
 
 .contact-popup__meeting-btn:hover {
-    background: #1E3A5F;
+    background: #10B981;
     color: #FFFFFF;
 }
 
@@ -8795,10 +9039,81 @@ button {
    TJENESTER PAGE
    ============================================ */
 
+/* Tjenester Page - Dark Header */
+.header--dark {
+    background: #1d2327;
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.header--dark .logo__text {
+    color: #FFFFFF;
+}
+
+.header--dark .nav a {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.header--dark .nav a:hover,
+.header--dark .nav a.active {
+    color: #FFFFFF;
+}
+
+.header--dark .header-cta {
+    background: #FFFFFF;
+    color: #1d2327;
+}
+
+.header--dark .header-cta:hover {
+    background: #F1F5F9;
+}
+
+.header--dark .menu-toggle__bar {
+    background: #FFFFFF;
+}
+
+/* Keep dark header dark when scrolled */
+.header--dark.scrolled {
+    background: #1d2327;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Transition to light header when passing dark section */
+.header--dark.header--light {
+    background: #fafafa;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.header--dark.header--light .logo__text {
+    color: #363b42;
+}
+
+.header--dark.header--light .nav a {
+    color: #64748B;
+}
+
+.header--dark.header--light .nav a:hover,
+.header--dark.header--light .nav a.active {
+    color: #363b42;
+}
+
+.header--dark.header--light .header-cta {
+    background: #363b42;
+    color: #FFFFFF;
+}
+
+.header--dark.header--light .header-cta:hover {
+    background: #1d2327;
+}
+
+.header--dark.header--light .menu-toggle__bar {
+    background: #363b42;
+}
+
 /* Tjenester Hero */
 .tjenester-hero {
     padding: 140px 0 80px;
-    background: #FAFAF8;
+    background: #1d2327;
 }
 
 .tjenester-overline {
@@ -8808,7 +9123,7 @@ button {
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 1.5px;
-    color: #94A3B8;
+    color: rgba(255, 255, 255, 0.5);
     margin-bottom: 16px;
 }
 
@@ -8817,28 +9132,28 @@ button {
     font-size: clamp(36px, 5vw, 52px);
     font-weight: 600;
     line-height: 1.15;
-    color: #363b42;
+    color: #FFFFFF;
     margin-bottom: 24px;
     max-width: 800px;
 }
 
 .tjenester-hero-accent {
     font-style: italic;
-    color: #64748b;
+    color: rgba(255, 255, 255, 0.7);
 }
 
 .tjenester-intro {
     font-family: 'Inter', sans-serif;
     font-size: 18px;
     line-height: 1.7;
-    color: #64748b;
+    color: rgba(255, 255, 255, 0.7);
     max-width: 640px;
 }
 
 /* Tjenester Cards */
 .tjenester-cards {
     padding: 80px 0;
-    background: #FFFFFF;
+    background: #FAFAF8;
 }
 
 .tjenester-grid {
@@ -8848,12 +9163,13 @@ button {
 }
 
 .tjeneste-card {
-    background: #F8F9FA;
+    background: linear-gradient(135deg, rgba(54, 59, 66, 0.03) 0%, rgba(54, 59, 66, 0.08) 100%);
+    border: 1px solid rgba(54, 59, 66, 0.15);
     border-radius: 16px;
     padding: 32px;
     display: flex;
     flex-direction: column;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
     transition: box-shadow 0.3s ease, transform 0.3s ease;
 }
 
@@ -9108,7 +9424,7 @@ button {
 /* Pris Section */
 .tjenester-pris {
     padding: 80px 0;
-    background: #FFFFFF;
+    background: #FAFAF8;
 }
 
 .pris-content {

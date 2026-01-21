@@ -12,11 +12,40 @@ document.addEventListener('DOMContentLoaded', function() {
     // ============================================
     // Header Scroll Effect
     // ============================================
+    const darkHero = document.querySelector('.tjenester-hero');
+    const tjenesterSection = document.getElementById('tjenester');
+
     function handleScroll() {
         if (window.scrollY > 20) {
             header.classList.add('scrolled');
         } else {
             header.classList.remove('scrolled');
+        }
+
+        // Handle dark header transition on tjenester page
+        if (darkHero && header.classList.contains('header--dark')) {
+            const heroBottom = darkHero.offsetTop + darkHero.offsetHeight;
+            const headerHeight = header.offsetHeight;
+
+            if (window.scrollY + headerHeight > heroBottom) {
+                header.classList.add('header--light');
+            } else {
+                header.classList.remove('header--light');
+            }
+        }
+
+        // Handle header color change on homepage when over dark tjenester section
+        if (tjenesterSection && !header.classList.contains('header--dark')) {
+            const sectionTop = tjenesterSection.offsetTop;
+            const sectionBottom = sectionTop + tjenesterSection.offsetHeight;
+            const headerHeight = header.offsetHeight;
+            const scrollPos = window.scrollY + headerHeight;
+
+            if (scrollPos > sectionTop && scrollPos < sectionBottom) {
+                header.classList.add('header--over-dark');
+            } else {
+                header.classList.remove('header--over-dark');
+            }
         }
     }
 
@@ -221,7 +250,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Open popup - data-attribute buttons (like "Start her" and hero button)
     openContactBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
             // Hent verdier fra hero-skjemaet hvis de finnes
             const heroWebsite = document.getElementById('hero-website');
             const heroEmail = document.getElementById('hero-email');
