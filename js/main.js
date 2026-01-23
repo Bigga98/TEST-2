@@ -14,6 +14,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // ============================================
     const darkHero = document.querySelector('.tjenester-hero');
     const tjenesterSection = document.getElementById('tjenester');
+    const showcaseWrapper = document.querySelector('.showcase-wrapper');
 
     function handleScroll() {
         if (window.scrollY > 20) {
@@ -34,14 +35,31 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         }
 
-        // Handle header color change on homepage when over dark tjenester section
-        if (tjenesterSection && !header.classList.contains('header--dark')) {
-            const sectionTop = tjenesterSection.offsetTop;
-            const sectionBottom = sectionTop + tjenesterSection.offsetHeight;
+        // Handle header color change on homepage when over dark sections
+        if (!header.classList.contains('header--dark')) {
             const headerHeight = header.offsetHeight;
             const scrollPos = window.scrollY + headerHeight;
+            let isOverDark = false;
 
-            if (scrollPos > sectionTop && scrollPos < sectionBottom) {
+            // Check tjenester section
+            if (tjenesterSection) {
+                const sectionTop = tjenesterSection.offsetTop;
+                const sectionBottom = sectionTop + tjenesterSection.offsetHeight;
+                if (scrollPos > sectionTop && scrollPos < sectionBottom) {
+                    isOverDark = true;
+                }
+            }
+
+            // Check showcase wrapper section
+            if (showcaseWrapper) {
+                const showcaseTop = showcaseWrapper.offsetTop;
+                const showcaseBottom = showcaseTop + showcaseWrapper.offsetHeight;
+                if (scrollPos > showcaseTop && scrollPos < showcaseBottom) {
+                    isOverDark = true;
+                }
+            }
+
+            if (isOverDark) {
                 header.classList.add('header--over-dark');
             } else {
                 header.classList.remove('header--over-dark');
@@ -84,6 +102,50 @@ document.addEventListener('DOMContentLoaded', function() {
             toggleMobileMenu();
         }
     });
+
+    // ============================================
+    // Showcase Waves Parallax + Idle Animation
+    // ============================================
+    const showcaseWavesContainer = document.querySelector('.showcase-waves');
+    if (showcaseWavesContainer) {
+        let ticking = false;
+
+        const updateWavesParallax = () => {
+            const wrapper = document.querySelector('.showcase-wrapper');
+            if (!wrapper) return;
+
+            const rect = wrapper.getBoundingClientRect();
+            const windowHeight = window.innerHeight;
+
+            // Sjekk om seksjonen er synlig
+            if (rect.top < windowHeight && rect.bottom > 0) {
+                // Beregn hvor langt inn i seksjonen vi er (0 til 1)
+                const progress = (windowHeight - rect.top) / (windowHeight + rect.height);
+
+                // Parallax-verdier basert på scroll - større bevegelse
+                const translateY = (progress - 0.5) * 80;
+                const translateX = (progress - 0.5) * 50;
+                const scale = 1 + (progress - 0.5) * 0.08;
+
+                // Sett CSS custom properties på containeren
+                showcaseWavesContainer.style.setProperty('--parallax-y', `${translateY}px`);
+                showcaseWavesContainer.style.setProperty('--parallax-x', `${translateX}px`);
+                showcaseWavesContainer.style.setProperty('--parallax-scale', scale);
+            }
+
+            ticking = false;
+        };
+
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                requestAnimationFrame(updateWavesParallax);
+                ticking = true;
+            }
+        });
+
+        // Initial update
+        updateWavesParallax();
+    }
 
     // ============================================
     // Smooth Scroll for anchor links
@@ -146,6 +208,32 @@ document.addEventListener('DOMContentLoaded', function() {
         stepCards.forEach(card => {
             observer.observe(card);
         });
+    }
+
+    // ============================================
+    // Process V2 Steps Animation
+    // ============================================
+    const processSteps = document.querySelectorAll('.process-v2__step');
+
+    if (processSteps.length > 0) {
+        const processObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                // Only trigger if element is coming from below (scrolling down)
+                if (entry.isIntersecting && entry.boundingClientRect.top > 100) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, {
+            threshold: 0.5,
+            rootMargin: '0px 0px -100px 0px'
+        });
+
+        // Delay to let page settle, then observe
+        setTimeout(() => {
+            processSteps.forEach(step => {
+                processObserver.observe(step);
+            });
+        }, 200);
     }
 
     // ============================================
@@ -409,16 +497,16 @@ document.addEventListener('DOMContentLoaded', function() {
     // ============================================
 
     const siteConfigs = [
+        { id: 'elektriker', url: 'oslo-elektriker.no' },
         { id: 'kafe', url: 'kaffebart.no' },
         { id: 'nv', url: 'nordic-pure.no' },
-        { id: 'elektriker', url: 'oslo-elektriker.no' },
         { id: 'frisor', url: 'salong-emma.no' },
         { id: 'nms', url: 'nordiskmalerservice.no' }
     ];
 
     class MockupAnimator {
         constructor() {
-            this.currentIndex = 1; // Start med Nordic Pure
+            this.currentIndex = 0; // Start med Oslo Elektriker
             this.urlText = document.getElementById('mockup-url');
             this.sites = document.querySelectorAll('.mock-site');
             this.isFirstLoad = true; // Flagg for raskere første innlasting
@@ -435,7 +523,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         async showSite(index) {
             const config = siteConfigs[index];
-            const site = this.sites[index];
+            const site = document.querySelector(`.mock-site[data-site="${config.id}"]`);
 
             // Raskere timing for første innlasting
             const timing = this.isFirstLoad ? {
