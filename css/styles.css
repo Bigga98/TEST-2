@@ -346,20 +346,17 @@ button {
 .mobile-menu__cta {
     margin-top: 24px;
     padding: 16px 40px;
-    background: var(--color-accent);
+    background: #3e6ae2;
     border-radius: 8px;
     font-family: var(--font-body);
     font-size: 18px;
     font-weight: 600;
     color: white;
     transition: all var(--transition-fast);
-    /* Cascade animation - same as header-cta (delay: 0s) */
-    animation: bgColorShift 60s ease-in-out infinite;
-    animation-delay: 0s;
 }
 
 .mobile-menu__cta:hover {
-    background: var(--color-accent-hover);
+    background: #2d5bd4;
 }
 
 /* ============================================
@@ -2167,17 +2164,18 @@ button {
 .cta-section__btn {
     display: inline-block;
     padding: 18px 40px;
-    background: white;
+    background: #3e6ae2;
     border-radius: 8px;
     font-size: 16px;
     font-weight: 600;
-    color: var(--color-text-primary);
+    color: #FFFFFF;
     transition: all var(--transition-fast);
 }
 
 .cta-section__btn:hover {
+    background: #2d5bd4;
     transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 8px 24px rgba(62, 106, 226, 0.3);
 }
 
 /* ============================================
